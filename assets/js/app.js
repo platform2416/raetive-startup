@@ -1,7 +1,7 @@
 /* =========================================================
-   래티브플랫폼 — 배달대행 프로그램·지사 창업 검색용 랜딩
-   · 무료 상담 신청 폼 (Supabase public.inquiries 저장 · source: startup-landing)
-   · 개인정보 수집·이용 안내 모달
+   래티브 창업·교체센터 — 배달대행 지사 창업·프로그램 이전 원페이지
+   · 도입 상담 신청 폼 (Supabase public.inquiries 저장 · source: startup-landing)
+   · 개인정보 처리방침 모달
    · FAQ 아코디언(구형 브라우저에서도 하나만 열림)
    · 모바일 확대(줌)·가로 흔들림 차단
    ========================================================= */
@@ -24,9 +24,9 @@
     });
   });
 
-  /* ---------- 개인정보 수집·이용 안내 모달 ---------- */
+  /* ---------- 개인정보 처리방침 모달 ---------- */
   var modal = $("#privacyModal");
-  var openBtn = $("#privacyOpen");
+  var openBtns = $all("#privacyOpen, [data-privacy-open]");
   var lastFocus = null;
 
   function openModal() {
@@ -43,7 +43,9 @@
     document.body.classList.remove("modal-open");
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
-  if (openBtn && modal) openBtn.addEventListener("click", openModal);
+  openBtns.forEach(function (btn) {
+    if (modal) btn.addEventListener("click", openModal);
+  });
   if (modal) {
     $all("[data-close]", modal).forEach(function (el) {
       el.addEventListener("click", closeModal);
@@ -53,14 +55,14 @@
     if (e.key === "Escape" && modal && !modal.hidden) closeModal();
   });
 
-  /* ---------- 무료 상담 신청 폼 (제출 즉시 접수 → Supabase 저장) ---------- */
+  /* ---------- 도입 상담 신청 폼 (제출 즉시 접수 → Supabase 저장) ---------- */
   var form = $("#consultForm");
   if (form) {
     var errorBox = $("#formError");
     var doneBox = $("#consultDone");
     var againBtn = $("#consultAgain");
     var submitBtn = form.querySelector('button[type="submit"]');
-    var submitLabel = submitBtn ? submitBtn.textContent : "무료 상담 신청하기";
+    var submitLabel = submitBtn ? submitBtn.textContent : "도입 상담 신청하기";
     var honeypot = $("#cf-hp");
     var sending = false;
 
@@ -128,7 +130,7 @@
             지역: data.region,
             "문의 유형": data.inquiry_type,
             "문의 내용": data.message || "(없음)",
-            "접수 경로": "배달대행 검색 랜딩(startup-landing)",
+            "접수 경로": "창업·교체센터 랜딩(startup-landing)",
             _template: "table",
             _captcha: "false"
           })
