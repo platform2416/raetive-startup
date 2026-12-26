@@ -878,6 +878,7 @@ h1, h2, h3, p, figure, ul, ol { margin: 0; }
   flex-wrap: wrap;
 }
 .footer-copy { color: var(--ink-2); font-size: 13px; letter-spacing: -0.01em; }
+.footer-copy a.footer-brand { color: inherit; text-decoration: none; }
 .footer-link {
   padding: 0;
   border: 0;
